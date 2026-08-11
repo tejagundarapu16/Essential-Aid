@@ -82,7 +82,11 @@ export function GoogleMapView({
   const dragStart = useRef({ x: 0, y: 0, initialOffset: { x: 0, y: 0 } })
   const containerRef = useRef<HTMLDivElement>(null)
   const googleMapDivRef = useRef<HTMLDivElement>(null)
-  const googleMapInstance = useRef<google.maps.Map | null>(null)
+  const googleMapInstance = useRef<{
+    setCenter: (c: { lat: number; lng: number }) => void
+    setZoom: (z: number) => void
+    setMapTypeId: (t: string) => void
+  } | null>(null)
 
   // Sync selected marker from parent props
   useEffect(() => {
@@ -107,7 +111,8 @@ export function GoogleMapView({
       return
     }
 
-    if (typeof window !== "undefined" && (window as unknown as { google?: { maps: unknown } }).google?.maps) {
+    const win = typeof window !== "undefined" ? (window as unknown as { google?: { maps?: unknown } }) : undefined
+    if (win?.google?.maps) {
       setIsGoogleMapsReady(true)
       return
     }
@@ -131,8 +136,23 @@ export function GoogleMapView({
     if (!isGoogleMapsReady || !googleMapDivRef.current) return
 
     try {
-      if (!googleMapInstance.current) {
-        googleMapInstance.current = new window.google.maps.Map(googleMapDivRef.current, {
+      const win = window as unknown as {
+        google?: {
+          maps?: {
+            Map: new (
+              el: HTMLElement,
+              opts: unknown,
+            ) => {
+              setCenter: (c: { lat: number; lng: number }) => void
+              setZoom: (z: number) => void
+              setMapTypeId: (t: string) => void
+            }
+          }
+        }
+      }
+
+      if (!googleMapInstance.current && win.google?.maps?.Map) {
+        googleMapInstance.current = new win.google.maps.Map(googleMapDivRef.current, {
           center: { lat: mapCenter.lat, lng: mapCenter.lng },
           zoom: mapZoom,
           mapTypeId: mapMode === "satellite" ? "satellite" : "roadmap",
@@ -146,7 +166,7 @@ export function GoogleMapView({
             },
           ],
         })
-      } else {
+      } else if (googleMapInstance.current) {
         googleMapInstance.current.setCenter({ lat: mapCenter.lat, lng: mapCenter.lng })
         googleMapInstance.current.setZoom(mapZoom)
         googleMapInstance.current.setMapTypeId(mapMode === "satellite" ? "satellite" : "roadmap")

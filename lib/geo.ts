@@ -117,6 +117,7 @@ export function getDonationDeliveryPosition(
       break
     default:
       progress = 0
+      stageLabel = "Listed at Donor Location"
   }
 
   const currentCoords = isDelivered

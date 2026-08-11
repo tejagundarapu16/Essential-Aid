@@ -37,6 +37,7 @@ export function RequestTrackingDialog({
   const [activeTab, setActiveTab] = useState<"map" | "timeline" | "matches">("map")
   const [rating, setRating] = useState(5)
   const [feedbackText, setFeedbackText] = useState("")
+  const [feedbackSubmitted, setFeedbackSubmitted] = useState(false)
 
   // Find matched donation if linked
   const matchedDonation = useMemo(() => {
@@ -172,7 +173,7 @@ export function RequestTrackingDialog({
   const handleSendFeedback = () => {
     if (matchedDonation) {
       reviewDonation(matchedDonation.id, rating, feedbackText.trim() || "Thank you for the prompt delivery!")
-      setReviewing(false)
+      setFeedbackSubmitted(true)
     }
   }
 
@@ -389,7 +390,7 @@ export function RequestTrackingDialog({
               </div>
 
               {/* Review Form if Delivered */}
-              {deliveryData.isDelivered && !request.rating && (
+              {deliveryData.isDelivered && !request.rating && !feedbackSubmitted && (
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <p className="font-bold text-sm text-foreground">

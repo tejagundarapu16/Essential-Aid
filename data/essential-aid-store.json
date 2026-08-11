@@ -1,7 +1,39 @@
 {
   "state": {
-    "userId": "u-9000",
+    "userId": "u-9025",
     "users": [
+      {
+        "id": "u-9025",
+        "name": "V",
+        "email": "vivekarrisetti@gmail.com",
+        "emailVerified": true,
+        "phoneVerified": false,
+        "roles": [
+          "donor"
+        ],
+        "location": "vzm",
+        "coords": {
+          "lat": 30.2672,
+          "lng": -97.7431
+        },
+        "createdAt": 1786481439940
+      },
+      {
+        "id": "u-9022",
+        "name": "V",
+        "email": "vivekarrisetti35@gmail.com",
+        "emailVerified": false,
+        "phoneVerified": false,
+        "roles": [
+          "donor"
+        ],
+        "location": "vzm",
+        "coords": {
+          "lat": 30.2672,
+          "lng": -97.7431
+        },
+        "createdAt": 1786481383632
+      },
       {
         "id": "u-9002",
         "name": "Jjnikhil113",
@@ -103,6 +135,28 @@
       }
     ],
     "verificationChallenges": [
+      {
+        "id": "vc-9026",
+        "userId": "u-9025",
+        "method": "email",
+        "identifier": "vivekarrisetti@gmail.com",
+        "role": "donor",
+        "code": "544860",
+        "expiresAt": 1786482039940,
+        "createdAt": 1786481439940,
+        "purpose": "signup"
+      },
+      {
+        "id": "vc-9024",
+        "userId": "u-9022",
+        "method": "email",
+        "identifier": "vivekarrisetti35@gmail.com",
+        "role": "donor",
+        "code": "956066",
+        "expiresAt": 1786482028349,
+        "createdAt": 1786481428349,
+        "purpose": "signup"
+      },
       {
         "id": "vc-9021",
         "userId": "u-9000",
@@ -592,5 +646,5 @@
       }
     ]
   },
-  "idCounter": 9022
+  "idCounter": 9027
 }
